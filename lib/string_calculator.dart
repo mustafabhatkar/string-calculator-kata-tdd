@@ -12,7 +12,14 @@ class StringCalculator {
     }
 
     final normalized = numbersString.replaceAll('\n', defaultDelimiter);
-    final numberList = normalized.split(defaultDelimiter).map(int.parse);
+    final numberList = normalized.split(defaultDelimiter).map(int.parse).toList();
+
+    for (var n in numberList) {
+      if (n < 0) {
+        throw Exception('negatives not allowed $n');
+      }
+    }
+
     return numberList.reduce((sum, number) => sum + number);
   }
 }

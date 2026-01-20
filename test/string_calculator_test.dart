@@ -24,4 +24,11 @@ void main() {
       expect(calculator.add('1,2,3,4'), equals(10));
     });
   });
+
+  group('String Calculator - Step 3', () {
+    test('handles newlines between numbers', () {
+      final calculator = StringCalculator();
+      expect(calculator.add('1\n2,3'), equals(6));
+    });
+  });
 }

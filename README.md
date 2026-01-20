@@ -23,7 +23,7 @@ Create a String Calculator with an `add(String numbers)` method that:
    - `"//;\n1;2"` → `3`
 
 5. Calling add with a negative number will throw an exception: 
-   - `"negative numbers not allowed <number>"`
+   - `"negatives not allowed <number>"`
 
 ## Setup
 
@@ -31,8 +31,39 @@ Create a String Calculator with an `add(String numbers)` method that:
 dart pub get
 ```
 
+## Usage
+
+### Library Usage
+
+```dart
+import 'package:string_calculator/string_calculator.dart';
+
+void main() {
+  final calculator = StringCalculator();
+
+  print(calculator.add(""));        // Output: 0
+  print(calculator.add("1,2,5"));   // Output: 8
+  print(calculator.add("1\n2,3"));  // Output: 6
+  print(calculator.add("//;\n1;2")); // Output: 3
+}
+```
+
+### CLI Usage
+
+```bash
+# Basic sum
+dart run bin/main.dart "1,2,3"
+
+# Using newlines
+dart run bin/main.dart "1\n2,3"
+
+# Custom delimiter
+dart run bin/main.dart "//;\n1;2"
+```
+
 ## Running Tests
 
 ```bash
 dart test
 ```
+

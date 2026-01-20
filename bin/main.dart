@@ -5,7 +5,7 @@ void main(List<String> arguments) {
 
   if (arguments.isNotEmpty) {
     try {
-      final input = arguments[0];
+      final input = arguments[0].replaceAll(r'\n', '\n');
       final result = calculator.add(input);
       print('Input: "$input"');
       print('Result: $result');

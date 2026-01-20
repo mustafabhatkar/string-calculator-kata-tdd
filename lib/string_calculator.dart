@@ -3,7 +3,8 @@ class StringCalculator {
     if (numbers.isEmpty) {
       return 0;
     }
-    final numberList = numbers.split(',').map(int.parse);
+    final cleanedNumberList = numbers.replaceAll('\n', ',');
+    final numberList = cleanedNumberList.split(',').map(int.parse);
     return numberList.reduce((sum, number) => sum + number);
   }
 }

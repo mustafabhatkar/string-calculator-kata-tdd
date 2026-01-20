@@ -38,4 +38,20 @@ void main() {
       expect(calculator.add('//;\n1;2'), equals(3));
     });
   });
+
+  group('Step 5', () {
+    test('throws exception for single negative number', () {
+      final calculator = StringCalculator();
+      expect(
+        () => calculator.add('-1,2'),
+        throwsA(
+          isA<Exception>().having(
+            (e) => e.toString(),
+            'message',
+            contains('negatives not allowed -1'),
+          ),
+        ),
+      );
+    });
+  });
 }

@@ -53,5 +53,19 @@ void main() {
         ),
       );
     });
+
+    test('throws exception for multiple negative numbers', () {
+      final calculator = StringCalculator();
+      expect(
+        () => calculator.add('1,-2,3,-4'),
+        throwsA(
+          isA<Exception>().having(
+            (e) => e.toString(),
+            'message',
+            contains('negatives not allowed -2,-4'),
+          ),
+        ),
+      );
+    });
   });
 }

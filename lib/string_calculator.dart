@@ -12,12 +12,20 @@ class StringCalculator {
     }
 
     final normalized = numbersString.replaceAll('\n', defaultDelimiter);
-    final numberList = normalized.split(defaultDelimiter).map(int.parse).toList();
+    final numberList = normalized
+        .split(defaultDelimiter)
+        .map(int.parse)
+        .toList();
 
+    final negatives = <int>[];
     for (var n in numberList) {
       if (n < 0) {
-        throw Exception('negatives not allowed $n');
+        negatives.add(n);
       }
+    }
+
+    if (negatives.isNotEmpty) {
+      throw Exception('negatives not allowed ${negatives.join(',')}');
     }
 
     return numberList.reduce((sum, number) => sum + number);

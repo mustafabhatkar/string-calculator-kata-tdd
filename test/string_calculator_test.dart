@@ -31,4 +31,11 @@ void main() {
       expect(calculator.add('1\n2,3'), equals(6));
     });
   });
+
+  group('Step 4', () {
+    test('supports custom delimiter', () {
+      final calculator = StringCalculator();
+      expect(calculator.add('//;\n1;2'), equals(3));
+    });
+  });
 }

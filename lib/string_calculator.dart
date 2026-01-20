@@ -3,16 +3,16 @@ class StringCalculator {
     if (numbers.isEmpty) {
       return 0;
     }
-    var delimiter = ',';
+    var defaultDelimiter = ',';
     var numbersString = numbers;
 
     if (numbers.startsWith('//')) {
-      delimiter = numbers[2];
+      defaultDelimiter = numbers[2];
       numbersString = numbers.substring(4);
     }
 
-    final cleaned = numbersString.replaceAll('\n', delimiter);
-    final list = cleaned.split(delimiter).map(int.parse);
-    return list.reduce((sum, number) => sum + number);
+    final normalized = numbersString.replaceAll('\n', defaultDelimiter);
+    final numberList = normalized.split(defaultDelimiter).map(int.parse);
+    return numberList.reduce((sum, number) => sum + number);
   }
 }

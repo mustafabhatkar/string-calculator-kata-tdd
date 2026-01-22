@@ -11,42 +11,64 @@ class StringCalculator {
   int add(String numbers) {
     if (numbers.isEmpty) return 0;
 
-    final (delimiter, numbersString) = _parseDelimiter(numbers);
-    final numberList = _parseNumbers(numbersString, delimiter);
+    final (delimiters, numbersString) = _parseDelimiter(numbers);
+    final numberList = _parseNumbers(numbersString, delimiters);
 
     _validateNoNegatives(numberList);
 
     return numberList.fold(0, (sum, n) => sum + n);
   }
 
-  /// Parses the delimiter and the effective numbers string.
-  (String delimiter, String numbersOnly) _parseDelimiter(String numbers) {
+  /// Parses the delimiters and the effective numbers string.
+  (List<String> delimiters, String numbersOnly) _parseDelimiter(
+    String numbers,
+  ) {
     if (numbers.startsWith('//')) {
-      if (numbers.contains('[')) {
-        for (var i = 3; i < numbers.length; i++) {
-          if (numbers[i] == ']') {
-            final delimiter = numbers.substring(3, i);
-            final numbersString = numbers.substring(i + 2);
-            return (delimiter, numbersString);
-          }
+      final newlineIndex = numbers.indexOf('\n');
+      final header = numbers.substring(2, newlineIndex);
+      final numbersString = numbers.substring(newlineIndex + 1);
+
+      if (header.contains('[')) {
+        final delimiters = <String>[];
+        int startIndex = 0;
+        while (true) {
+          final openIndex = header.indexOf('[', startIndex);
+          if (openIndex == -1) break;
+          final closeIndex = header.indexOf(']', openIndex);
+          if (closeIndex == -1) break;
+
+          delimiters.add(header.substring(openIndex + 1, closeIndex));
+          startIndex = closeIndex + 1;
         }
+        return (delimiters, numbersString);
+      } else {
+        return ([header], numbersString);
       }
-      final delimiter = numbers[2];
-      final numbersString = numbers.substring(4);
-      return (delimiter, numbersString);
     }
-    return (',', numbers);
+    return ([','], numbers);
   }
 
   /// Normalizes delimiters and parses the string into a list of integers.
-  List<int> _parseNumbers(String numbersString, String delimiter) {
-    final normalized = numbersString.replaceAll('\n', delimiter);
+  List<int> _parseNumbers(String numbersString, List<String> delimiters) {
+    var normalized = numbersString;
+    // Use the first delimiter as the primary one for splitting
+    final primaryDelimiter = delimiters.isNotEmpty ? delimiters.first : ',';
+
+    // Normalize newlines to primary delimiter
+    normalized = normalized.replaceAll('\n', primaryDelimiter);
+
+    // Normalize all other delimiters to primary delimiter
+    for (final delimiter in delimiters) {
+      if (delimiter != primaryDelimiter) {
+        normalized = normalized.replaceAll(delimiter, primaryDelimiter);
+      }
+    }
+
     return normalized
-        .split(delimiter)
-        .where(
-          (s) => s.isNotEmpty && int.parse(s) <= 1000,
-        ) // Handle trailing/multiple delimiters if needed
+        .split(primaryDelimiter)
+        .where((s) => s.isNotEmpty)
         .map(int.parse)
+        .where((n) => n <= 1000)
         .toList();
   }
 

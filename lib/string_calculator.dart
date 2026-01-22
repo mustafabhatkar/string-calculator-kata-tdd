@@ -35,7 +35,7 @@ class StringCalculator {
     return normalized
         .split(delimiter)
         .where(
-          (s) => s.isNotEmpty,
+          (s) => s.isNotEmpty && int.parse(s) <= 1000,
         ) // Handle trailing/multiple delimiters if needed
         .map(int.parse)
         .toList();

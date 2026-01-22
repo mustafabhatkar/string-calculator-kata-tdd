@@ -68,4 +68,11 @@ void main() {
       );
     });
   });
+
+  group('Step 6', () {
+    test('number greater than 1000 should be ignored', () {
+      final calculator = StringCalculator();
+      expect(calculator.add('1001,2'), equals(2));
+    });
+  });
 }

@@ -75,4 +75,11 @@ void main() {
       expect(calculator.add('1001,2'), equals(2));
     });
   });
+
+  group('Step 7', () {
+    test('delimeter can be of any length', () {
+      final calculator = StringCalculator();
+      expect(calculator.add('//[***]\n1***2***3'), equals(6));
+    });
+  });
 }

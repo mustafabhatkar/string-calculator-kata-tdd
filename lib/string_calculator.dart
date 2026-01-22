@@ -22,6 +22,15 @@ class StringCalculator {
   /// Parses the delimiter and the effective numbers string.
   (String delimiter, String numbersOnly) _parseDelimiter(String numbers) {
     if (numbers.startsWith('//')) {
+      if (numbers.contains('[')) {
+        for (var i = 3; i < numbers.length; i++) {
+          if (numbers[i] == ']') {
+            final delimiter = numbers.substring(3, i);
+            final numbersString = numbers.substring(i + 2);
+            return (delimiter, numbersString);
+          }
+        }
+      }
       final delimiter = numbers[2];
       final numbersString = numbers.substring(4);
       return (delimiter, numbersString);

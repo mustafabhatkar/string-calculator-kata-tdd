@@ -4,7 +4,7 @@ A Dart implementation of the String Calculator kata following Test-Driven Develo
 
 ## About
 
-This project is part of the [Incubyte TDD Assessment](https://blog.incubyte.co/blog/tdd-assessment/).
+This project implements the String Calculator kata to demonstrate Test-Driven Development (TDD) practices in Dart.
 
 ## Requirements
 
